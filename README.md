@@ -19,6 +19,7 @@ cp .env.example .env
 ```
 
 Edite as variáveis principais:
+- `APP_PORT`
 - `SMTP_HOST`, `SMTP_PORT`
 - `SMTP_USERNAME`, `SMTP_PASSWORD`
 - `DEFAULT_FROM` (opcional)
@@ -33,13 +34,13 @@ pip install -r requirements.txt
 ## Executar
 
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 0.0.0.0 --port ${APP_PORT:-8000}
 ```
 
 ## Documentação (Swagger)
-- Swagger UI: `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
-- OpenAPI JSON: `http://localhost:8000/openapi.json`
+- Swagger UI: `http://localhost:${APP_PORT:-8000}/docs`
+- ReDoc: `http://localhost:${APP_PORT:-8000}/redoc`
+- OpenAPI JSON: `http://localhost:${APP_PORT:-8000}/openapi.json`
 
 Também há um arquivo estático em `docs/swagger.yaml` para referência offline.
 
@@ -86,3 +87,5 @@ Envia e-mail com HTML e anexos.
 ```bash
 docker compose up --build
 ```
+
+Para trocar a porta do container e a porta publicada no host, altere `APP_PORT` no `.env`.
